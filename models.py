@@ -2,10 +2,17 @@ from pydantic import BaseModel
 from typing import Literal
 
 class TicketBase(BaseModel):  
+    title:str
     description:str  
-    status:Literal["Open","Resolved","Close","Canceled"]="open"
+    status:Literal["Open","Resolved","Close","Canceled"]="Open"
     priority:Literal["High","Low","Medium"]  
+
+class Ticket(TicketBase):  
+    id:int  
 
 
 class TicketCreate(TicketBase):  
-    id:int | None=None  
+    pass  
+
+
+
