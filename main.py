@@ -1,19 +1,17 @@
 from fastapi import FastAPI , HTTPException
-from models import TicketCreate,TicketBase
+from models import TicketCreate,Ticket
 
 app=FastAPI() 
 
-ticketsDB:list[TicketBase]=[]
+ticketsDB:list[Ticket]=[]
 
 @app.post("/ticket",status_code=201)
 def create_Ticket(ticket:TicketCreate):  
 
-    if ticket:  
-        ticket.id=len(ticketsDB)+1 
-        ticketsDB.append(ticket) 
-        return {"message":"el ticket ha sido creado","ticket":ticket}
-    else: 
-        raise HTTPException(status_code=400,detail="Missing data,please check the information")
+   id=len(ticketsDB)+1 
+   new_ticket=Ticket(id=id,**ticket.model_dump()) 
+   ticketsDB.append(new_ticket) 
+   return {"message":"El ticket se ha creado","ticket":new_ticket}
 
 
 
@@ -22,5 +20,6 @@ def get_allTickets():
     if len(ticketsDB)>0: 
         return {"tickets":ticketsDB} 
     else: 
-        raise HTTPException(status_code=404,detail="There are not tickets registered")
+        return {"message":"No se han registrado tickets nuevos"}
+        
 
