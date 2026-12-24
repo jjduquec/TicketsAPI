@@ -13,13 +13,23 @@ def create_Ticket(ticket:TicketCreate):
    ticketsDB.append(new_ticket) 
    return {"message":"El ticket se ha creado","ticket":new_ticket}
 
+@app.get("/ticket/{id}",status_code=200,response_model=Ticket) 
+def get_ticket(id:int): 
+    for ticket in ticketsDB:   
+        if ticket.id==id:  
+            return ticket
+        
+            
+            
+    raise HTTPException(status_code=404 , detail="Ticket no encontrado")
 
+    
 
 @app.get("/tickets") 
 def get_allTickets(): 
     if len(ticketsDB)>0: 
         return {"tickets":ticketsDB} 
     else: 
-        return {"message":"No se han registrado tickets nuevos"}
+        raise HTTPException(status_code=404,detail="No hay tickets registrados")
         
 
