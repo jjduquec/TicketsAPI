@@ -11,7 +11,16 @@ def create_Ticket(ticket:TicketCreate):
    id=len(ticketsDB)+1 
    new_ticket=Ticket(id=id,**ticket.model_dump()) 
    ticketsDB.append(new_ticket) 
-   return {"message":"El ticket se ha creado","ticket":new_ticket}
+   return {"message":"El ticket se ha creado","ticket":new_ticket} 
+
+
+@app.delete("/ticket/{id}",status_code=200) 
+def delete_ticket(id:int): 
+    for ticket in  ticketsDB: 
+        if ticket.id == id:  
+            ticketsDB.remove(ticket) 
+            return {"message":"el ticket ha sido eliminado"} 
+    raise HTTPException(status_code=404,detail="ticket no encontrado")  
 
 @app.get("/ticket/{id}",status_code=200,response_model=Ticket) 
 def get_ticket(id:int): 
